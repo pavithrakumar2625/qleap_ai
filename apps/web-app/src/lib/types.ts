@@ -1,0 +1,26 @@
+export type User = { id: number; full_name: string; email: string; role: string };
+export type AuthResponse = { access_token: string; token_type: string; user: User };
+export type Ticket = { id: number; customer_name: string; customer_email: string; channel: string; subject: string; summary: string; priority: string; status: string; sentiment: string; assignee_name: string; created_at: string };
+export type Bug = { id: number; title: string; description: string; severity: string; status: string; environment: string; attachments_summary: string; stack_trace: string; reporter_email: string; created_at: string };
+export type Feedback = { id: number; title: string; detail: string; theme: string; demand_score: number; status: string; source: string; created_at: string };
+export type Roadmap = { id: number; title: string; objective: string; impact: string; stage: string; owner: string; eta: string; created_at: string };
+export type Analysis = { id: number; title: string; summary: string; severity: string; root_causes: string[]; recommended_fixes: string[]; follow_up_questions: string[]; confidence: number; state: string; created_at: string };
+export type Notification = { id: number; title: string; body: string; level: string; created_at: string };
+export type AuditEvent = { id: number; actor: string; action: string; target: string; detail: string; created_at: string };
+export type QualificationModule = { name: string; score: number; status: string; evidence: string[] };
+export type QualificationReport = { overall_status: string; average_score: number; readiness_summary: string; modules: QualificationModule[] };
+export type DashboardData = {
+  metrics: { open_tickets: number; escalated_tickets: number; active_bugs: number; pending_feedback: number; roadmap_in_delivery: number; ai_assists_today: number; csat: string; response_sla: string };
+  tickets: Ticket[];
+  bugs: Bug[];
+  feedback: Feedback[];
+  roadmap: Roadmap[];
+  analyses: Analysis[];
+  notifications: Notification[];
+  audit_events: AuditEvent[];
+};
+export type SmartFixPayload = { title: string; description: string; environment: string; attachments_summary: string; stack_trace: string };
+export type TicketInput = { customer_name: string; customer_email: string; subject: string; summary: string; channel: string; priority: string; sentiment: string; assignee_name: string };
+export type BugInput = { title: string; description: string; severity: string; environment: string; attachments_summary: string; stack_trace: string; reporter_email: string };
+export type FeedbackInput = { title: string; detail: string; theme: string; demand_score: number; source: string };
+export type RoadmapInput = { title: string; objective: string; impact: string; stage: string; owner: string; eta: string };

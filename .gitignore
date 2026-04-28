@@ -1,0 +1,10 @@
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.env
+*.log
+*.egg-info/
+qleap-status.json
+apps/*/tsconfig.tsbuildinfo
+apps/api/tests/.tmp/

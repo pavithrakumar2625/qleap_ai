@@ -1,0 +1,13 @@
+{
+  "name": "@qleap/api",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "python -m uvicorn src.main:app --reload --host 127.0.0.1 --port 9010",
+    "build": "python -m compileall src",
+    "migrate": "python -m src.db.init_db",
+    "seed": "python -m src.db.seed",
+    "setup": "python -m src.db.init_db && python -m src.db.seed",
+    "test": "python -m unittest discover -s tests -p \"test_*.py\""
+  }
+}

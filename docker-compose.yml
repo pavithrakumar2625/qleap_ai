@@ -1,0 +1,38 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: qleap
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-Pavi2625}
+    ports:
+      - "5432:5432"
+    volumes:
+      - qleap-postgres:/var/lib/postgresql/data
+
+  qleap:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+      args:
+        VITE_API_BASE: /api
+    environment:
+      QLEAP_ENV: production
+      QLEAP_API_PORT: 9010
+      QLEAP_WEB_ORIGIN: http://localhost:9010
+      QLEAP_WEB_ORIGINS: '["http://localhost:9010"]'
+      QLEAP_TRUSTED_HOSTS: '["localhost","127.0.0.1"]'
+      QLEAP_JWT_SECRET: ${QLEAP_JWT_SECRET}
+      QLEAP_ADMIN_NAME: ${QLEAP_ADMIN_NAME:-QLEAP Administrator}
+      QLEAP_ADMIN_EMAIL: ${QLEAP_ADMIN_EMAIL:-admin@qleap.local}
+      QLEAP_ADMIN_PASSWORD: ${QLEAP_ADMIN_PASSWORD}
+      QLEAP_GROQ_API_KEY: ${QLEAP_GROQ_API_KEY:-}
+      QLEAP_GROQ_MODEL: ${QLEAP_GROQ_MODEL:-llama-3.3-70b-versatile}
+      QLEAP_DATABASE_URL: postgresql+psycopg://postgres:${POSTGRES_PASSWORD:-Pavi2625}@postgres:5432/qleap
+    depends_on:
+      - postgres
+    ports:
+      - "9010:9010"
+
+volumes:
+  qleap-postgres:

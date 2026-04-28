@@ -1,0 +1,30 @@
+{
+  "name": "qleap",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev --workspace @qleap/api",
+    "dev:web": "npm run dev --workspace @qleap/web-app",
+    "dev:portal": "npm run dev --workspace @qleap/portal",
+    "dev:widget": "npm run dev --workspace @qleap/widget",
+    "start:qleap": "powershell -ExecutionPolicy Bypass -File .\\start-qleap.ps1",
+    "stop:qleap": "powershell -ExecutionPolicy Bypass -File .\\stop-qleap.ps1",
+    "build:api": "npm run build --workspace @qleap/api",
+    "build:web": "npm run build --workspace @qleap/web-app",
+    "build:portal": "npm run build --workspace @qleap/portal",
+    "build:widget": "npm run build --workspace @qleap/widget",
+    "db:migrate": "npm run migrate --workspace @qleap/api",
+    "db:seed": "npm run seed --workspace @qleap/api",
+    "db:setup": "npm run setup --workspace @qleap/api",
+    "test:api": "npm run test --workspace @qleap/api",
+    "check:web": "npm run typecheck --workspace @qleap/web-app",
+    "check:portal": "npm run typecheck --workspace @qleap/portal",
+    "check:widget": "npm run typecheck --workspace @qleap/widget",
+    "check:functional": "python scripts/functional_check.py",
+    "check:performance": "python scripts/performance_check.py",
+    "check:security": "python scripts/security_check.py"
+  }
+}
